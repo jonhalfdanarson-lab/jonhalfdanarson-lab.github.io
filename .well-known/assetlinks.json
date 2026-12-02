@@ -1,16 +1,21 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.ljom",
       "sha256_cert_fingerprints": [
-        "58:2D:69:05:AA:79:42:5C:7A:FE:23:66:E5:EB:B2:00:51:9C:06:D4:48:B5:00:D7:D4:5C:CE:62:41:AB:55:51"
+        "58:2D:69:05:AA:79:42:5C:7A:FE:23:66:E5:EB:B2:00:51:9C:06:D4:48:B5:00:D7:D4:5C:CE:62:41:AB:55:51",
+        "CB:BD:28:39:07:93:AB:D9:15:37:64:98:71:C9:5C:95:0A:FF:92:93:08:0F:93:87:80:17:51:B2:D2:B8:CD:62"
       ]
     }
   },
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.example.memories_app",
