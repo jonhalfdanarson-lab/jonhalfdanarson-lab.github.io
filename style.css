@@ -58,3 +58,13 @@ p.lead { color: var(--text); }
 }
 
 .icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+/* Lengre tekstsider, som personvernerklæringen */
+body.text-page { align-items: flex-start; }
+.text-page main { max-width: 680px; text-align: left; }
+.text-page h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.text-page ul { margin: 0 0 16px; padding-left: 1.2em; color: var(--muted); }
+.text-page li { margin-bottom: 6px; }
+.text-page strong { color: var(--text); }
+.text-page a { color: var(--accent); }
+.text-page .updated { font-size: 0.9rem; }
