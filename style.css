@@ -1,20 +1,20 @@
 :root {
-  --bg: #f7f5fb;
+  --bg: #f3f5f9;
   --card: #ffffff;
-  --text: #1d1b20;
-  --muted: #5f5b66;
-  --accent: #6750a4;
-  --code-bg: #eee8f8;
+  --text: #1a1c22;
+  --muted: #5a5f6b;
+  --accent: #2c4170; /* fjellblått, som i appen */
+  --code-bg: #e5eaf4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141218;
-    --card: #211f26;
-    --text: #e6e0e9;
-    --muted: #b0a9b8;
-    --accent: #d0bcff;
-    --code-bg: #2f2a3a;
+    --bg: #11141b;
+    --card: #1c2029;
+    --text: #e3e6ee;
+    --muted: #a9afbd;
+    --accent: #a9c0ee;
+    --code-bg: #283247;
   }
 }
 
@@ -57,7 +57,23 @@ p.lead { color: var(--text); }
   letter-spacing: 0.08em;
 }
 
-.icon { font-size: 2.5rem; margin-bottom: 8px; }
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+.brand .logo { width: 56px; height: 56px; }
+.text-page .brand { flex-direction: row; gap: 8px; }
+.text-page .brand .logo { width: 36px; height: 36px; }
+p.small { font-size: 0.9rem; }
+a { color: var(--accent); }
 
 /* Lengre tekstsider, som personvernerklæringen */
 body.text-page { align-items: flex-start; }
