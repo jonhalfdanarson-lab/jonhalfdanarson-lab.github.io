@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A5UF5B7YQ2.app.ljom"],
+        "components": [
+          { "/": "/invite*", "comment": "Invitasjoner" },
+          { "/": "/reset*", "comment": "Nytt passord" },
+          { "/": "/confirmed*", "comment": "Kontoen er bekreftet" }
+        ]
+      }
+    ]
+  }
+}
