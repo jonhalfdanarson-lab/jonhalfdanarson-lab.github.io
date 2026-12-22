@@ -10,17 +10,33 @@
 <body>
   <main>
     <a class="brand" href="/" aria-label="Ljom"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="2,88 19,62 29,70 46,47 61,66 71,57 81,68 87,63 98,88"/><path d="M10 34 C22 24 32 42 48 32 C62 23 74 40 90 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span>Ljom</span></a>
-    <h1>Du er invitert</h1>
-    <p class="lead">Noen vil dele minner med deg i Ljom.</p>
+    <div data-lang="no">
+      <h1>Du er invitert</h1>
+      <p class="lead">Noen vil dele minner med deg i Ljom.</p>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <h1>You're invited</h1>
+      <p class="lead">Someone wants to share memories with you in Ljom.</p>
+    </div>
     <div id="code-block" hidden>
-      <p>Invitasjonskoden din:</p>
+      <p><span data-lang="no">Invitasjonskoden din:</span><span data-lang="en" lang="en" hidden>Your invitation code:</span></p>
       <div class="code" id="code"></div>
     </div>
-    <p>Har du appen? Trykk på lenken du fikk igjen fra telefonen, så åpnes den i appen.
-      Du kan også skrive inn koden under <strong>Kontakter → Har du fått en kode?</strong></p>
-    <p>Har du ikke appen ennå? Den er ikke i App Store eller Google Play ennå.
-      Spør den som inviterte deg.</p>
-    <p>Invitasjonen gjelder i 7 dager og kan brukes én gang.</p>
+    <div data-lang="no">
+      <p>Har du appen? Trykk på lenken du fikk igjen fra telefonen, så åpnes den i appen.
+        Du kan også skrive inn koden under <strong>Kontakter → Har du fått en kode?</strong></p>
+      <p>Har du ikke appen ennå? Den er ikke i App Store eller Google Play ennå.
+        Spør den som inviterte deg.</p>
+      <p>Invitasjonen gjelder i 7 dager og kan brukes én gang.</p>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <p>Have the app? Tap the link you got again on your phone, and it opens in the app.
+        You can also enter the code under <strong>Contacts → Got a code?</strong></p>
+      <p>Don't have the app yet? It isn't in the App Store or Google Play yet.
+        Ask the person who invited you.</p>
+      <p>The invitation is valid for 7 days and can be used once.</p>
+    </div>
+    <p class="small"><a href="#" id="switch-lang" lang="en">English</a></p>
   </main>
   <script>
     // Viser koden fra lenken, f.eks. /invite/?invite=K7MQ4XZ som K7M-Q4XZ
@@ -32,6 +48,33 @@
       document.getElementById('code').textContent = clean.slice(0, 3) + '-' + clean.slice(3);
       document.getElementById('code-block').hidden = false;
     }
+  </script>
+  <script>
+    // Språket: engelsk hvis nettleseren ikke er på norsk (samme regel som i
+    // appen), eller ?lang=en / ?lang=no. Uten JavaScript vises norsk.
+    (function () {
+      const titles = { no: 'Invitasjon til Ljom', en: 'Invitation to Ljom' };
+      const params = new URLSearchParams(location.search);
+      let lang = params.get('lang');
+      if (lang !== 'no' && lang !== 'en') {
+        lang = 'en';
+        for (const l of navigator.languages || [navigator.language || '']) {
+          if (/^(nb|nn|no)\b/i.test(l)) { lang = 'no'; break; }
+          if (/^en\b/i.test(l)) { lang = 'en'; break; }
+        }
+      }
+      const toggle = document.getElementById('switch-lang');
+      function show(l) {
+        lang = l;
+        document.querySelectorAll('[data-lang]').forEach((e) => { e.hidden = e.dataset.lang !== l; });
+        document.documentElement.lang = l;
+        document.title = titles[l];
+        toggle.textContent = l === 'no' ? 'English' : 'Norsk';
+        toggle.lang = l === 'no' ? 'en' : 'no';
+      }
+      toggle.addEventListener('click', (e) => { e.preventDefault(); show(lang === 'no' ? 'en' : 'no'); });
+      show(lang);
+    })();
   </script>
 </body>
 </html>

@@ -10,9 +10,44 @@
 <body>
   <main>
     <a class="brand" href="/" aria-label="Ljom"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="2,88 19,62 29,70 46,47 61,66 71,57 81,68 87,63 98,88"/><path d="M10 34 C22 24 32 42 48 32 C62 23 74 40 90 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span>Ljom</span></a>
-    <h1>Kontoen er bekreftet</h1>
-    <p class="lead">Gå tilbake til Ljom-appen og logg inn med e-posten og passordet ditt.</p>
-    <p>Du kan lukke denne siden.</p>
+    <div data-lang="no">
+      <h1>Kontoen er bekreftet</h1>
+      <p class="lead">Gå tilbake til Ljom-appen og logg inn med e-posten og passordet ditt.</p>
+      <p>Du kan lukke denne siden.</p>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <h1>Your account is confirmed</h1>
+      <p class="lead">Go back to the Ljom app and log in with your email and password.</p>
+      <p>You can close this page.</p>
+    </div>
+    <p class="small"><a href="#" id="switch-lang" lang="en">English</a></p>
   </main>
+  <script>
+    // Språket: engelsk hvis nettleseren ikke er på norsk (samme regel som i
+    // appen), eller ?lang=en / ?lang=no. Uten JavaScript vises norsk.
+    (function () {
+      const titles = { no: 'Kontoen er bekreftet – Ljom', en: 'Account confirmed – Ljom' };
+      const params = new URLSearchParams(location.search);
+      let lang = params.get('lang');
+      if (lang !== 'no' && lang !== 'en') {
+        lang = 'en';
+        for (const l of navigator.languages || [navigator.language || '']) {
+          if (/^(nb|nn|no)\b/i.test(l)) { lang = 'no'; break; }
+          if (/^en\b/i.test(l)) { lang = 'en'; break; }
+        }
+      }
+      const toggle = document.getElementById('switch-lang');
+      function show(l) {
+        lang = l;
+        document.querySelectorAll('[data-lang]').forEach((e) => { e.hidden = e.dataset.lang !== l; });
+        document.documentElement.lang = l;
+        document.title = titles[l];
+        toggle.textContent = l === 'no' ? 'English' : 'Norsk';
+        toggle.lang = l === 'no' ? 'en' : 'no';
+      }
+      toggle.addEventListener('click', (e) => { e.preventDefault(); show(lang === 'no' ? 'en' : 'no'); });
+      show(lang);
+    })();
+  </script>
 </body>
 </html>

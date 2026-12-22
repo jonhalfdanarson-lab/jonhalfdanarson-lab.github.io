@@ -10,11 +10,50 @@
 <body>
   <main>
     <a class="brand" href="/" aria-label="Ljom"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="2,88 19,62 29,70 46,47 61,66 71,57 81,68 87,63 98,88"/><path d="M10 34 C22 24 32 42 48 32 C62 23 74 40 90 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span>Ljom</span></a>
-    <h1>Nytt passord</h1>
-    <p class="lead">Åpne lenken fra e-posten på telefonen der du ba om nytt passord.
-      Da åpnes Ljom-appen, og du kan velge et nytt passord der.</p>
-    <p>Ser du denne siden på telefonen, er ikke appen installert, eller lenken er åpnet
-      i en nettleser. Prøv å trykke på lenken i e-posten igjen.</p>
+    <div data-lang="no">
+      <h1>Nytt passord</h1>
+      <p class="lead">Åpne lenken fra e-posten på telefonen der du ba om nytt passord.
+        Da åpnes Ljom-appen, og du kan velge et nytt passord der.</p>
+      <p>Ser du denne siden på telefonen, er ikke appen installert, eller lenken er åpnet
+        i en nettleser. Prøv å trykke på lenken i e-posten igjen, eller skriv inn koden
+        fra e-posten i appen.</p>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <h1>New password</h1>
+      <p class="lead">Open the link from the email on the phone where you asked for a new password.
+        The Ljom app opens, and you can choose a new password there.</p>
+      <p>If you see this page on your phone, the app isn't installed, or the link was opened
+        in a browser. Try tapping the link in the email again, or enter the code
+        from the email in the app.</p>
+    </div>
+    <p class="small"><a href="#" id="switch-lang" lang="en">English</a></p>
   </main>
+  <script>
+    // Språket: engelsk hvis nettleseren ikke er på norsk (samme regel som i
+    // appen), eller ?lang=en / ?lang=no. Uten JavaScript vises norsk.
+    (function () {
+      const titles = { no: 'Nytt passord – Ljom', en: 'New password – Ljom' };
+      const params = new URLSearchParams(location.search);
+      let lang = params.get('lang');
+      if (lang !== 'no' && lang !== 'en') {
+        lang = 'en';
+        for (const l of navigator.languages || [navigator.language || '']) {
+          if (/^(nb|nn|no)\b/i.test(l)) { lang = 'no'; break; }
+          if (/^en\b/i.test(l)) { lang = 'en'; break; }
+        }
+      }
+      const toggle = document.getElementById('switch-lang');
+      function show(l) {
+        lang = l;
+        document.querySelectorAll('[data-lang]').forEach((e) => { e.hidden = e.dataset.lang !== l; });
+        document.documentElement.lang = l;
+        document.title = titles[l];
+        toggle.textContent = l === 'no' ? 'English' : 'Norsk';
+        toggle.lang = l === 'no' ? 'en' : 'no';
+      }
+      toggle.addEventListener('click', (e) => { e.preventDefault(); show(lang === 'no' ? 'en' : 'no'); });
+      show(lang);
+    })();
+  </script>
 </body>
 </html>
